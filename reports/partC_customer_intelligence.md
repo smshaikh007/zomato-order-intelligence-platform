@@ -68,10 +68,10 @@ Limitation: with only four features PCA barely compresses anything (several comp
 | 0.0200 | 240 | 120 | 0.5000 | 1.0000 | 0.6667 |
 
 **Deployment choice.** We would deploy the **z-score |z| > 3**: it has the best F1 in our table (1.000; isolation
-forest 0.975) and is trivial to run and explain. A z-score rule fails when data are strongly skewed, so mean and SD do not
+forest 0.975) and is the simplest to explain. A z-score rule fails when data are strongly skewed, so mean and SD do not
 describe the bulk, and when many extreme values inflate the mean and SD (masking), pushing true outliers below |z| = 3. Both
 conditions are present here - skewness of order_value_inr is 10.58 and the SD is inflated to INR 2,721 against a median of
-INR 710 - but these anomalies are so extreme and rare (about 1 percent) that masking does not hide them (recall
+INR 710 - but these anomalies are so extreme and rare that masking does not hide them (recall
 100%). If anomalies became milder or more frequent, we would switch to the isolation forest.
 
 

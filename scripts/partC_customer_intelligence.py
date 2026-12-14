@@ -84,10 +84,10 @@ def anomaly_section(rep: Report) -> None:
     vals = orders["order_value_inr"]
     rep.text(f"""
 **Deployment choice.** We would deploy the **{best['method'].split(' (')[0]}**: it has the best F1 in our table ({best['F1']:.3f}; isolation
-forest {iso['F1']:.3f}) and is trivial to run and explain. A z-score rule fails when data are strongly skewed, so mean and SD do not
+forest {iso['F1']:.3f}) and is the simplest to explain. A z-score rule fails when data are strongly skewed, so mean and SD do not
 describe the bulk, and when many extreme values inflate the mean and SD (masking), pushing true outliers below |z| = 3. Both
 conditions are present here - skewness of order_value_inr is {skew:.2f} and the SD is inflated to INR {vals.std():,.0f} against a median of
-INR {vals.median():,.0f} - but these anomalies are so extreme and rare (about 1 percent) that masking does not hide them (recall
+INR {vals.median():,.0f} - but these anomalies are so extreme and rare that masking does not hide them (recall
 {z_tab['recall']:.0%}). If anomalies became milder or more frequent, we would switch to the isolation forest.""")
 
 

@@ -1,0 +1,50 @@
+[
+ {
+  "#": 1,
+  "question": "I never received the paneer roll I paid for, can I get compensated?",
+  "answer": "Based on the provided information:\n\n1. The restaurant partner pays out a reward every Tuesday for orders completed in the previous week.\n2. Orders that were cancelled after preparation have a maximum refund rate of 50% of the food value.\n3. There is no mention of cash-on-delivery being available for orders over INR 3,000.\n\nGiven these points, it seems unlikely that you would receive compensation for an order that was cancelled after preparation. However, if you believe there might be an error in the system or the payment process, you should contact your bank or the delivery",
+  "your_accuracy_score_1_to_5": null
+ },
+ {
+  "#": 2,
+  "question": "How long until my cancelled order's money comes back?",
+  "answer": "The money from your cancelled order will be returned within 5 to 7 working days.",
+  "your_accuracy_score_1_to_5": null
+ },
+ {
+  "#": 3,
+  "question": "The restaurant already started cooking and I cancelled, what do I get back?",
+  "answer": "If you cancel an order that has already started preparing, you will receive a refund of at most 50% of the food value.",
+  "your_accuracy_score_1_to_5": null
+ },
+ {
+  "#": 4,
+  "question": "My food came 40 minutes later than promised, do I get anything?",
+  "answer": "If your food arrived 40 minutes after the promised delivery time, you would receive a delay credit of INR 75 from ZPOL-DL-01.",
+  "your_accuracy_score_1_to_5": null
+ },
+ {
+  "#": 5,
+  "question": "The delivery partner is not picking up calls",
+  "answer": "The delivery partner is not picking up calls due to the availability restrictions mentioned in the policies provided.",
+  "your_accuracy_score_1_to_5": null
+ },
+ {
+  "#": 6,
+  "question": "UPI debited my bank but there is no order in the app",
+  "answer": "To resolve this situation, please follow these steps:\n\n1. Check your bank account balance to ensure it has sufficient funds before making any transactions.\n2. Verify that your order status in the app shows as \"pending\" or \"processing.\"\n3. Contact ZPOL-PY-01 (Money Debit) if the transaction was successful and the order is still pending.\n4. Reach out to ZPOL-PY-02 (Cash on Delivery) if the transaction failed due to insufficient funds or an error with the order details.\n5. In case of refund issues, contact ZPOL-RF",
+  "your_accuracy_score_1_to_5": null
+ },
+ {
+  "#": 7,
+  "question": "Can I pay cash for a 4,500 rupee party order?",
+  "answer": "Yes, you can pay cash for a 4,500 rupee party order as per ZPOL-PY-02, which states that cash on delivery is not available for orders above INR 3,000.",
+  "your_accuracy_score_1_to_5": null
+ },
+ {
+  "#": 8,
+  "question": "I want all my personal data erased",
+  "answer": "To erase your personal data from this platform, please follow these steps:\n\n1. Log in to your ZPOL-AC-01 account.\n2. Go to the \"Settings\" section.\n3. Navigate to the \"Data Erasure\" option.\n4. Select the type of data you wish to delete (e.g., invoices).\n5. Choose the retention period (30 days) if applicable.\n6. Confirm the action by clicking \"Save.\"\n\nNote: The specific details of how to proceed may vary depending on the platform and its policies. Always refer to the official documentation or contact customer",
+  "your_accuracy_score_1_to_5": null
+ }
+]

@@ -25,7 +25,8 @@ def _fmt(value, digits: int) -> str:
         if value != 0 and abs(value) < 10 ** -digits:
             return f"{value:.2e}"  # tiny values (e.g. p-values) in scientific notation
         return f"{value:,.{digits}f}"
-    return str(value)
+    # keep every cell on one line and escape the column separator
+    return " ".join(str(value).split()).replace("|", "\\|")
 
 
 def md_table(df: pd.DataFrame, digits: int = 4, index: bool = False) -> str:
