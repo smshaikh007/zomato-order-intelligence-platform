@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Runtime artefacts (rebuilt, never committed)
+chroma_store/
+logs/
+*.log
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Never commit notebooks, plots or secrets
+*.ipynb
+.ipynb_checkpoints/
+*.png
+*.jpg
+*.pdf
+.env

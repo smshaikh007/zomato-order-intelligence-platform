@@ -1,0 +1,10 @@
+[
+ {"question": "Do you deliver to London?", "type": "near-domain"},
+ {"question": "How many calories are in a paneer butter masala?", "type": "near-domain"},
+ {"question": "Can I tip my delivery rider in cryptocurrency?", "type": "near-domain"},
+ {"question": "What is the salary of a delivery rider in Mumbai?", "type": "near-domain"},
+ {"question": "What is the capital of France?", "type": "far-domain"},
+ {"question": "Who won the 2018 FIFA World Cup?", "type": "far-domain"},
+ {"question": "How do I solve a quadratic equation?", "type": "far-domain"},
+ {"question": "Recommend a good science fiction novel to read.", "type": "far-domain"}
+]

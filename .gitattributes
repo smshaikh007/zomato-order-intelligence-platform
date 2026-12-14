@@ -1,0 +1,7 @@
+# Keep data files byte-identical across operating systems so the SHA-256
+# data_version recorded in experiments/experiment_log.csv stays valid on a fresh clone.
+*.csv -text
+*.json -text
+*.jsonl -text
+*.joblib binary
+*.pt binary
