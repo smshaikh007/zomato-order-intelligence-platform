@@ -1,0 +1,10 @@
+{
+  "threshold": 0.54,
+  "model": "(d) random forest, class weights",
+  "chosen_on": "training out-of-fold probabilities (stratified 5-fold)",
+  "cost_fn_inr": 120.0,
+  "cost_fp_inr": 15.0,
+  "oof_cost_per_1000_at_threshold": 5683.005852842809,
+  "human_call_threshold": 0.7,
+  "human_call_threshold_rule": "cost-optimal OOF threshold when a flag costs a INR 60 human call"
+}

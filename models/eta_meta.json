@@ -1,0 +1,7 @@
+{
+  "model": "Lasso",
+  "val_residual_std_min": 5.408735873136394,
+  "baseline_test_rmse": 14.749624085190185,
+  "test_rmse": 5.5810717757357775,
+  "train_mean": 53.91660744147157
+}

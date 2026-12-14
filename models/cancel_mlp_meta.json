@@ -1,0 +1,5 @@
+{
+  "n_inputs": 34,
+  "threshold": 0.56,
+  "best_epoch": 10
+}
