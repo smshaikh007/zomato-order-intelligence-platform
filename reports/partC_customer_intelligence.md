@@ -95,3 +95,8 @@ Top-5 recommendations after refitting on all ratings (already-rated restaurants 
 | 1 | 7 | 2.1430 | 71, 58, 56, 46, 6 | 2.469, 2.344, 2.289, 2.282, 2.279 |
 | 2 | 6 | 3.0000 | 42, 68, 10, 8, 59 | 4.782, 4.724, 4.699, 4.680, 4.645 |
 | 3 | 3 | 2.6670 | 1, 11, 12, 13, 14 | 4.000, 4.000, 4.000, 4.000, 4.000 |
+
+
+## Author's summary
+
+I found 3 customer segments using K-Means with K = 3, since both the elbow method and the Dunn index pointed to 3. Late-night premium spenders (338 customers, 5.1 orders a month, ₹647 average order, 40% of orders at night), occasional budget orderers (842 customers, 3.1 orders a month, ₹281 average order) and frequent deal seekers (620 customers, 9 orders a month, ₹421 average order, 45% of orders using a promo). For the business, the late-night group should get premium restaurants and guaranteed riders between 10 PM and 1 AM. Occasional orderers could get a free-delivery coupon for a second order within 14 days to build a habit. Deal seekers should be moved from per-order discounts to a loyalty or Gold subscription. For anomalies, Z-score caught all 120 injected odd orders with zero false alerts (F1 = 1.0), Isolation Forest was close behind (F1 = 0.975), and IQR flagged 156 orders, 36 of them wrong (F1 = 0.87). The item-based recommender also beat simply predicting the average (error 1.006 vs 1.175), even though 92% of the data was empty.
