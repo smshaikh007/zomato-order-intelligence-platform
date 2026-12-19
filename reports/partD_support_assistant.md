@@ -280,3 +280,8 @@ Reading the table: a 'no' in retrieval hit@3 means generation never saw the righ
 | 8 | 2 | 5 |
 
 Mean absolute difference = **2.25**; share within one point = **38%**.
+
+
+## Author's summary
+
+What worked well was the triage, retrieval and safety parts. Giving the prompt 6 examples (few-shot) raised ticket triage accuracy from 69% to 84%. For policy search, the re-ranker did best with an MRR of 0.863, compared to 0.810 for dense search and 0.622 for BM25 keyword search. The prompt-injection guard also blocked 9 out of 10 attacks (90%). The biggest weakness is the small Qwen model (0.5B) that writes the answers. Search found the right policy for 6 of the 8 graded questions, and only #1 and #5 were search failures, but the model still gave wrong answers on #6, #7 and #8 even with the right policy in front of it. For example, on #7 the policy says cash on delivery is not available above ₹3,000, but the model answered "Yes, you can pay cash". The LLM judge is also weak: it gave every answer the same score on all five dimensions and even gave 5 to wrong answers. On average it was 2.25 points away from my grades and within one point on only 38% of answers. To fix this, I would use a bigger LLM, or check each answer directly against the policy text before showing it to the customer.
