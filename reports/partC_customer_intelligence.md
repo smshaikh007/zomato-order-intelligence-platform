@@ -54,7 +54,7 @@ Limitation: with only four features PCA barely compresses anything (several comp
 
 | method | flagged | true_positives | precision | recall | F1 |
 |---|---|---|---|---|---|
-| z-score |z| > 3 (order_value_inr) | 120 | 120 | 1.0000 | 1.0000 | 1.0000 |
+| z-score \|z\| > 3 (order_value_inr) | 120 | 120 | 1.0000 | 1.0000 | 1.0000 |
 | IQR rule (order_value_inr) | 156 | 120 | 0.7692 | 1.0000 | 0.8696 |
 | isolation forest (5 features, contamination 0.01) | 120 | 117 | 0.9750 | 0.9750 | 0.9750 |
 

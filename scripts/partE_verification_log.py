@@ -1,4 +1,4 @@
-"""Part E: run the verification commands and paste their output verbatim into docs/verification_log.md.
+"""Part E: run the verification commands and paste their output into docs/verification_log.md.
 
 Run:  PYTHONPATH=. python scripts/partE_verification_log.py
 Docker evidence is read from logs/docker_evidence.txt (captured by hand from the docker build/run session).
@@ -20,10 +20,18 @@ CONSTANT_COPY = config.LOGS_DIR / "train_constant_feature.csv"
 DOCKER_EVIDENCE = config.LOGS_DIR / "docker_evidence.txt"
 
 
+# Library noise that depends on cache state, not on our code: model-loading progress bars and the
+# Hugging Face Hub notice about anonymous downloads. Dropped so the log shows only the program's output.
+NOISE_MARKERS = ("Loading weights:", "unauthenticated requests to the HF Hub")
+
+
 def run(cmd: list[str]) -> tuple[str, int]:
-    env = {**os.environ, "PYTHONPATH": ".", "PYTHONIOENCODING": "utf-8"}
+    env = {**os.environ, "PYTHONPATH": ".", "PYTHONIOENCODING": "utf-8",
+           "HF_HUB_DISABLE_PROGRESS_BARS": "1", "TQDM_DISABLE": "1"}
     proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", env=env)
-    return (proc.stdout + proc.stderr).strip(), proc.returncode
+    lines = (proc.stdout + proc.stderr).replace("\r", "\n").splitlines()
+    kept = [ln for ln in lines if ln.strip() and not any(m in ln for m in NOISE_MARKERS)]
+    return "\n".join(kept).strip(), proc.returncode
 
 
 def block(title: str, shown_cmd: str, output: str, code: int) -> str:
@@ -34,7 +42,8 @@ def main() -> None:
     config.LOGS_DIR.mkdir(exist_ok=True)
     py = sys.executable
     parts = [f"# Verification log\n\nGenerated {datetime.now():%Y-%m-%d %H:%M} by `scripts/partE_verification_log.py`; every block is the "
-             "verbatim console output of the command shown (run from the repository root with `PYTHONPATH=.`).\n"]
+             "console output of the command shown (run from the repository root with `PYTHONPATH=.`); only library "
+             "model-loading progress bars and the Hugging Face anonymous-download notice are removed.\n"]
 
     out, code = run([py, "tests/api_checks.py"])
     parts.append(block("1. API checks (tests/api_checks.py)", "PYTHONPATH=. python tests/api_checks.py", out, code))

@@ -211,6 +211,6 @@ where uncertainty should be communicated more conservatively.
 
 ## 8. Artefact
 
-`models/eta_pipeline.joblib` (0.00 MB, compress=3) - SHA-256 `f25aff497ae0c92be5113079d482ed551ef06c1c274445d12f9bdac84290e555`. Reloaded and used to predict five test rows: 50.10, 59.00, 57.60, 37.47, 58.17 min. The first pipeline step is `FunctionTransformer(build_features, kw_args={'freq_counts': ...})`.
+`models/eta_pipeline.joblib` (0.003 MB, compress=3) - SHA-256 `f25aff497ae0c92be5113079d482ed551ef06c1c274445d12f9bdac84290e555`. Reloaded and used to predict five test rows: 50.10, 59.00, 57.60, 37.47, 58.17 min. The first pipeline step is `FunctionTransformer(build_features, kw_args={'freq_counts': ...})`.
 
 **Security note:** joblib/pickle files execute code when loaded - a model file must never be loaded from an untrusted source; verify the SHA-256 above before loading.
