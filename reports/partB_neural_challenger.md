@@ -67,3 +67,8 @@ Thresholds are chosen by business cost without the test set: Stage 2 on training
 ## 5. Recommendation
 
 Serve the **Stage 2 model**. On the same test orders the Stage 2 model reaches PR-AUC 0.303 and costs 5474 INR per 1,000 orders, against PR-AUC 0.273 and 5964 INR for the network, so the network is both less accurate and about 489 INR per 1,000 orders more expensive to operate. The tree model is also easier to explain: tree-SHAP values tell an operations manager which inputs drove a flag, while the network needs extra tooling. It is a single scikit-learn pipeline, cheap to retrain and deterministic. The cancellation signal is close to additive, which trees and linear models already capture; extra depth adds variance, not information. Revisit the challenger if richer non-linear inputs (live traffic, rider history) arrive.
+
+
+## Author's summary
+
+The neural network did not beat the Random Forest. It was a small network with 2 hidden layers (64 and 32 neurons, 4,545 parameters in total), and training stopped after 18 epochs because the validation score didn't improve for 8 epochs. The best version was from epoch 10. On the same test orders it caught 7 more cancellations than the Random Forest (90 vs 83), but it also gave 134 more useless alerts (415 vs 281). Its PR-AUC was lower too (0.273 vs 0.303), and it cost about ₹490 more per 1,000 orders. So I kept the Random Forest because it is more accurate and cheaper. It is also easier to explain, since SHAP shows why an order was flagged, and easier to retrain because it is a single scikit-learn pipeline.
