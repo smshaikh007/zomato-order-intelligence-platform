@@ -298,14 +298,22 @@ def section_judge(rep: Report, answers: list[dict], best: str, threshold: float)
                     for i, a in enumerate(answers[:8])]
         json.dump(template, open(HUMAN_GRADES, "w", encoding="utf-8"), indent=1)
     grades = json.load(open(HUMAN_GRADES, encoding="utf-8"))
-    rep.h3("Human vs judge (8 answers)")
+    # Each entry may carry a "grader" field. Anything other than "human" is disclosed as a non-human reference grade.
+    graders = {g.get("grader", "human") for g in grades}
+    by_human = graders == {"human"}
+    rep.h3("Human vs judge (8 answers)" if by_human else "Reference grades vs judge (8 answers)")
     if all(isinstance(g["your_accuracy_score_1_to_5"], (int, float)) for g in grades):
         human = np.array([g["your_accuracy_score_1_to_5"] for g in grades], dtype=float)
         judged = np.array([scores[g["#"] - 1]["accuracy"] for g in grades], dtype=float)
         mad = float(np.mean(np.abs(human - judged))); within = float(np.mean(np.abs(human - judged) <= 1))
-        rep.table(pd.DataFrame({"#": [g["#"] for g in grades], "human accuracy": human, "judge accuracy": judged}), digits=0)
+        ref_col = "human accuracy" if by_human else "reference accuracy (AI-assigned)"
+        if not by_human:
+            rep.text("**Disclosure:** these reference grades were assigned by an AI assistant (" + ", ".join(sorted(graders)) +
+                     ") by comparing each answer with its golden-set policy, not by a human. They stand in for the human "
+                     "grades the brief asks for and should be replaced by a human grader's scores in `data/human_grades.json`.")
+        rep.table(pd.DataFrame({"#": [g["#"] for g in grades], ref_col: human, "judge accuracy": judged}), digits=0)
         rep.text(f"Mean absolute difference = **{mad:.2f}**; share within one point = **{within:.0%}**.")
-        print(f"[D] human vs judge MAD={mad:.2f} within1={within:.0%}")
+        print(f"[D] {'human' if by_human else 'reference (AI)'} vs judge MAD={mad:.2f} within1={within:.0%}")
     else:
         rep.text("PENDING: fill `your_accuracy_score_1_to_5` in `data/human_grades.json` with your own grades, then re-run this script.")
         print("[D] human grades pending: fill data/human_grades.json and re-run")
