@@ -91,7 +91,7 @@ KS two-sample test and PSI (10 bins at reference quantiles, duplicate edges drop
 | equal-opportunity difference (max - min TPR) | 0.1964 |
 | selection ratio (min / max selection rate) | 0.8258 |
 
-Selection ratio 0.826 is above the 0.80 flag line. Interpretation: each city has only about 31 actual cancellations in the test set, so a TPR difference of a few points is one or two orders and is not statistically meaningful; city is also not a model input for any person-level attribute - differences come from the mix of distance, weather and payment mode in each city. Mitigation: monitor per-city TPR monthly and, if a gap persists, use per-city thresholds that equalise TPR; trade-off: equalising recall raises the false-positive rate (and confirmation-call cost) in the city whose threshold is lowered.
+Selection ratio 0.826 is above the 0.80 flag line. Interpretation: each city has only about 31 actual cancellations in the test set, so the equal-opportunity difference of 0.196 is about 6 orders in a typical city; a chi-square test of caught versus missed cancellations across cities gives p = 0.53 (4 degrees of freedom), so the recall gap is not statistically significant; city is also not a model input for any person-level attribute - differences come from the mix of distance, weather and payment mode in each city. Mitigation: monitor per-city TPR monthly and, if a gap persists, use per-city thresholds that equalise TPR; trade-off: equalising recall raises the false-positive rate (and confirmation-call cost) in the city whose threshold is lowered.
 
 
 ### (ii) Privacy - classification of every column of every generated file

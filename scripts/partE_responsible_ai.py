@@ -10,6 +10,7 @@ import json
 import joblib
 import numpy as np
 import pandas as pd
+from scipy.stats import chi2_contingency
 
 from mlops import drift
 from scripts.partE_monitoring import simulate
@@ -119,9 +120,15 @@ def section_fairness(rep: Report) -> dict:
     rep.table(pd.DataFrame([("demographic parity difference (max - min selection rate)", dpd),
                             ("equal-opportunity difference (max - min TPR)", eod),
                             ("selection ratio (min / max selection rate)", ratio)], columns=["measure", "value"]), digits=4)
+    # Is the recall (TPR) gap between cities larger than chance? Chi-square on caught vs missed cancellations per city.
+    pos = f["actual cancellations"].to_numpy()
+    caught = np.rint(f["TPR"].to_numpy() * pos).astype(int)
+    _, tpr_p, tpr_dof, _ = chi2_contingency(np.c_[caught, pos - caught])
     rep.text(f"Selection ratio {ratio:.3f} is {'**below 0.80 and is flagged**' if ratio < 0.8 else 'above the 0.80 flag line'}. "
-             f"Interpretation: each city has only about {int(f['actual cancellations'].mean())} actual cancellations in the test set, so a "
-             "TPR difference of a few points is one or two orders and is not statistically meaningful; city is also not a model input "
+             f"Interpretation: each city has only about {int(pos.mean())} actual cancellations in the test set, so the "
+             f"equal-opportunity difference of {eod:.3f} is about {eod * pos.mean():.0f} orders in a typical city; a chi-square test of "
+             f"caught versus missed cancellations across cities gives p = {tpr_p:.2f} ({tpr_dof} degrees of freedom), so the recall gap "
+             f"is {'statistically significant' if tpr_p < 0.05 else 'not statistically significant'}; city is also not a model input "
              "for any person-level attribute - differences come from the mix of distance, weather and payment mode in each city. "
              "Mitigation: monitor per-city TPR monthly and, if a gap persists, use per-city thresholds that equalise TPR; trade-off: "
              "equalising recall raises the false-positive rate (and confirmation-call cost) in the city whose threshold is lowered.")
