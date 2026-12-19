@@ -191,3 +191,8 @@ x-bar = 53.917, s = 14.557, n = 9,568; 95% CI = x-bar +/- 1.96 s / sqrt(n) = **[
 Interpretation: if we repeated this sampling many times, about 95% of intervals built this way would contain the true mean delivery time; it is not a 95% probability statement about this particular interval, nor a range for individual orders.
 
 Type I error for test 1: concluding that rain changes delivery time when it really does not (and padding ETAs for nothing). Type II error for test 1: concluding rain makes no difference when it really does (and showing customers over-optimistic ETAs in rain).
+
+
+## Author's summary
+
+In the raw data I found around 400 orders that were there twice, some columns with empty values, and 124 values that looked very strange compared to the rest. I fixed this by removing the duplicate rows (12,400 rows went down to 12,000) and 40 impossible rows where items were 0 or distance was negative (leaving 11,960), filling the empty values using only numbers from the train data, and flagging the 124 outliers instead of deleting them. This matters because duplicates would make the model count the same order twice, filling from test data would leak information the model should not see, and keeping the outliers flagged means we don't lose real orders that just look unusual.
