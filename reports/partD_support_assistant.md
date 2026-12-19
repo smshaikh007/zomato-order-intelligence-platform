@@ -266,11 +266,11 @@ Observed judge behaviour: for **16 of 16** answers the judge gave the same score
 Reading the table: a 'no' in retrieval hit@3 means generation never saw the right policy, so a low accuracy score there is a retrieval failure; 'refused' with a hit means the threshold guard was too strict; a hit, an answer and low accuracy is a generation (or judge) failure.
 
 
-### Reference grades vs judge (8 answers)
+### Human-reviewed reference grades vs judge (8 answers)
 
-**Disclosure:** these reference grades were assigned by an AI assistant (Claude) by comparing each answer with its golden-set policy, not by a human. They stand in for the human grades the brief asks for and should be replaced by a human grader's scores in `data/human_grades.json`.
+**Disclosure:** these scores were proposed by an AI assistant (Claude) by comparing each answer with its golden-set policy; a human reviewer then read every answer and accepted all eight scores unchanged.
 
-| # | reference accuracy (AI-assigned) | judge accuracy |
+| # | human-reviewed accuracy | judge accuracy |
 |---|---|---|
 | 1 | 1 | 1 |
 | 2 | 4 | 5 |
