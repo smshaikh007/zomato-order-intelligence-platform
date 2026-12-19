@@ -214,3 +214,8 @@ where uncertainty should be communicated more conservatively.
 `models/eta_pipeline.joblib` (0.003 MB, compress=3) - SHA-256 `f25aff497ae0c92be5113079d482ed551ef06c1c274445d12f9bdac84290e555`. Reloaded and used to predict five test rows: 50.10, 59.00, 57.60, 37.47, 58.17 min. The first pipeline step is `FunctionTransformer(build_features, kw_args={'freq_counts': ...})`.
 
 **Security note:** joblib/pickle files execute code when loaded - a model file must never be loaded from an untrusted source; verify the SHA-256 above before loading.
+
+
+## Author's summary
+
+I chose Lasso because it had the lowest error in 5-fold cross-validation (CV RMSE 5.41 min) out of the 15 experiments I ran. XGBoost (5.50) and Random Forest (5.83) were worse, and Linear, Ridge and ElasticNet were almost the same at around 5.42, so Lasso was only a little ahead of them, but it is also simple, very small (0.003 MB) and fast to predict. Compared to the baseline that just predicts the average (14.75 min), Lasso got 5.58 min on the test data, which I ran only once at the end. That is about 62% better, much more than the 30% target in the brief. For customers this means the ETA they see is usually right to within about 4-6 minutes.
