@@ -196,3 +196,8 @@ Additivity asserted for all three orders: |base value + sum of SHAP values - raw
 ## 8. Artefacts
 
 `models/cancel_pipeline.joblib` (2.777 MB, SHA-256 `637b2a97dcbcdb4ac342e34e055119915f7d682a53961437f610c622569577f9`), first step `FunctionTransformer(build_features, ...)`; `models/cancel_threshold.json` holds threshold 0.54. Never load a model file from an untrusted source.
+
+
+## Author's summary
+
+I picked threshold 0.54 because it gave the lowest total cost when I tried every threshold from 0.05 to 0.95 on the out-of-fold train predictions. I did not use the test data to choose it. The model is a Random Forest with class weights, which had the best PR-AUC in cross-validation, though it was basically tied with the second model (only 0.0007 ahead). Missing a cancellation costs ₹120, but a false alert only costs a ₹15 confirmation call, so one miss is 8 times worse than one wrong alert. Compared to flagging nothing (₹7,876 per 1,000 orders), the 0.54 threshold brings the cost down to ₹5,474 on test and catches 83 of the 157 cancellations (53%). On test, 0.50 came out slightly cheaper, but the gap is under ₹20, about one or two orders, so it is just chance. Changing the threshold after looking at test results would be cheating, so I kept 0.54.
