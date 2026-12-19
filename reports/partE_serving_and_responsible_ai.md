@@ -156,3 +156,8 @@ Band edges come from the Stage 2 cost sweep on training out-of-fold probabilitie
 | high | p >= 0.70 | human support call | 44.7 | 16.7 | 2,683.9 | contact cost: INR 60 per order contacted |
 
 A human reviews every high-band order before any irreversible action; the model never cancels an order on its own.
+
+
+## Author's summary
+
+The API is fast: over 200 requests, half came back in under 46 ms (P50) and even the slowest 1% took at most 149 ms (P99). P99 matters most because it is the real wait for the slowest 1 in 100 customers. For drift, the real test data showed no drift (highest PSI 0.0025). When I changed the data on purpose, adding 4 km to distance and making 25% of orders heavy rain, the system caught both (PSI 4.90 for distance and 0.23 for weather, above the 0.2 danger line). The rule is to retrain if any feature stays above 0.2 for two weeks in a row. For fairness, the selection ratio between cities is 0.826, which passes the 0.80 rule. The equal-opportunity difference of 0.196 looks high, but each city has only about 31 cancellations, so the gap is just a few orders and is not statistically significant. I would check it every month by city, and if the gap stays, use a separate threshold for each city, which would mean more useless alerts and call costs there. For human oversight, orders are split into three bands: low risk below 0.54 gets no action (848 per 1,000), medium from 0.54 to 0.70 gets a confirmation message (107), and high at 0.70 or above gets a call from a support person (45). The model never cancels an order by itself, and a human looks at every high-risk order first.
